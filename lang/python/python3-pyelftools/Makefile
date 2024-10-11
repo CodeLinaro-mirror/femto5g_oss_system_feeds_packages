@@ -40,7 +40,7 @@ define Package/python3-pyelftools/description
 endef
 
 define Build/InstallDev
-	$(CP) $(PKG_BUILD_DIR)/elftools $(STAGING_DIR)/../hostpkg/lib/python3.7/site-packages/
+	$(CP) $(PKG_BUILD_DIR)/elftools $(STAGING_DIR)/../hostpkg/lib/python$(PYTHON3_VERSION)/site-packages/
 endef
 
 PYTHON3_PKG_SETUP_ARGS:=
