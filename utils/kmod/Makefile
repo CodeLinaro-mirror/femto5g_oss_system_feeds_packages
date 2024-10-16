@@ -54,9 +54,21 @@ Linux kernel module handling
  insert, remove, list, check properties, resolve dependencies and aliases.
 endef
 
+LEGACY_BINARIES:= \
+	depmod \
+	insmod \
+	lsmod \
+	modinfo \
+	modprobe \
+	rmmod
+
 define Package/kmod/install
 	$(INSTALL_DIR) $(1)/sbin
 	$(CP) $(PKG_INSTALL_DIR)/usr/bin/kmod $(1)/sbin
+
+	for b in $(LEGACY_BINARIES); do \
+		ln -sf kmod $(1)/sbin/$$$$b ; \
+	done
 endef
 
 
