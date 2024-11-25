@@ -270,7 +270,7 @@ define Py3Build/Install/Default
 			--destdir "$(PKG_INSTALL_DIR)" \
 			--no-compile-bytecode \
 			--prefix /usr \
-			"$(PYTHON3_PKG_BUILD_DIR)"/openwrt-build/$(PYTHON3_PKG_WHEEL_NAME)-$(PYTHON3_PKG_WHEEL_VERSION)-*.whl \
+			"$(PYTHON3_PKG_BUILD_DIR)"/openwrt-build/*.whl \
 			, \
 		$(PYTHON3_PKG_INSTALL_VARS) \
 	)
